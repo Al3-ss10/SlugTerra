@@ -1,19 +1,20 @@
 extends CharacterBody3D
 
 ## Protagonista - Fase 1: movimento base, camera in terza persona, salto e
-## integrazione del modello 3D importato da Blender (ProtagonistCharacter.glb).
+## integrazione del modello 3D importato da Blender (eli.glb).
 ##
 ## Il modello e' mantenuto separato dalla logica dentro il nodo CharacterModel,
-## cosi' in futuro sara' facile sostituirlo con una versione riggata/animata
-## (o pilotare un AnimationPlayer/AnimationTree) senza toccare fisica e input.
-## Al momento il file Blender non contiene armatura/animazioni, quindi il
-## movimento applica un lieve bob/tilt procedurale sul corpo intero.
+## cosi' in futuro sara' facile sostituirlo o pilotare un AnimationPlayer/
+## AnimationTree senza toccare fisica e input. Al momento il file non contiene
+## animazioni, quindi il movimento applica un lieve bob/tilt procedurale.
 ##
 ## Controlli (hard-coded in questo scaffold, nessun Input Map richiesto):
 ##   W A S D   movimento
 ##   Shift     sprint (consuma stamina)
 ##   Spazio    salto (azione builtin "ui_accept")
 ##   Mouse     rotazione camera (Esc per liberare/ricatturare il cursore)
+
+signal slug_collected(slug_data: SlugData)
 
 @export_group("Movimento")
 @export var walk_speed: float = 4.0
@@ -44,15 +45,19 @@ extends CharacterBody3D
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var character_model: Node3D = $CharacterModel
+@onready var belt_capsules: SlugBelt = $CharacterModel/BeltCapsules
 
 var current_stamina: float
 var walk_cycle_time: float = 0.0
+var collected_slugs: Array[SlugData] = []
+var _skip_mouse_motion: bool = true
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
 func _ready() -> void:
 	current_stamina = max_stamina
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_skip_mouse_motion = true
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -61,8 +66,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			_skip_mouse_motion = true
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if _skip_mouse_motion:
+			_skip_mouse_motion = false
+			return
 		# Yaw sul corpo (cosi' il movimento segue sempre la direzione della camera),
 		# pitch solo sul pivot della camera.
 		rotate_y(-event.relative.x * mouse_sensitivity)
@@ -161,3 +170,19 @@ func _update_character_animation(delta: float) -> void:
 	character_model.position.y = lerpf(character_model.position.y, target_y, blend)
 	character_model.rotation.x = lerpf(character_model.rotation.x, target_pitch, blend)
 	character_model.rotation.z = lerpf(character_model.rotation.z, target_roll, blend)
+
+
+func collect_slug(data: SlugData) -> void:
+	if data == null:
+		return
+	collected_slugs.append(data)
+	if belt_capsules != null:
+		belt_capsules.add_capsule(data.element)
+	slug_collected.emit(data)
+
+
+func has_slug(slug_id: StringName) -> bool:
+	for s in collected_slugs:
+		if s.id == slug_id:
+			return true
+	return false

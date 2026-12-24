@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://demxo68soii88"
-path="res://.godot/imported/ProtagonistCharacter.glb-6a1203852518239fe2554c8c2c333fc1.scn"
+uid="uid://cn4e0w7aosl0d"
+path="res://.godot/imported/Joules.glb-e7127ebb6f1d60d5b97eaa86a1fcc3ac.scn"
 
 [deps]
 
-source_file="res://assets/characters/protagonist/ProtagonistCharacter.glb"
-dest_files=["res://.godot/imported/ProtagonistCharacter.glb-6a1203852518239fe2554c8c2c333fc1.scn"]
+source_file="res://assets/slugs/joules/Joules.glb"
+dest_files=["res://.godot/imported/Joules.glb-e7127ebb6f1d60d5b97eaa86a1fcc3ac.scn"]
 
 [params]
 

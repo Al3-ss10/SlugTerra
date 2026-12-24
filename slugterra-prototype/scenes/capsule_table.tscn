@@ -1,0 +1,217 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/capsules/OrangeFlameCapsule.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/capsules/WaterCapsule.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/capsules/WindCapsule.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/capsules/TerraCapsule.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/capsules/ErbaCapsule.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/capsules/FulmineCapsule.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/capsules/GhiaccioCapsule.glb" id="7"]
+[ext_resource type="PackedScene" path="res://assets/capsules/EnergiaCapsule.glb" id="8"]
+[ext_resource type="PackedScene" path="res://assets/capsules/PsicoCapsule.glb" id="9"]
+[ext_resource type="PackedScene" path="res://assets/capsules/VelenoCapsule.glb" id="10"]
+[ext_resource type="Script" path="res://scripts/capsule_table.gd" id="11"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wood"]
+albedo_color = Color(0.24, 0.16, 0.11, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_Riser"]
+albedo_color = Color(0.18, 0.12, 0.08, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_Metal"]
+albedo_color = Color(0.14, 0.14, 0.16, 1)
+metallic = 0.75
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="Mesh_Top"]
+size = Vector3(6.2, 0.1, 2.3)
+
+[sub_resource type="BoxShape3D" id="Shape_Top"]
+size = Vector3(6.2, 0.85, 2.3)
+
+[sub_resource type="BoxMesh" id="Mesh_Riser"]
+size = Vector3(5.8, 0.9, 0.95)
+
+[sub_resource type="BoxShape3D" id="Shape_Riser"]
+size = Vector3(5.8, 0.9, 0.95)
+
+[sub_resource type="BoxMesh" id="Mesh_Leg"]
+size = Vector3(0.16, 0.75, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_Trim"]
+size = Vector3(6.24, 0.04, 2.34)
+
+[node name="CapsuleTable" type="StaticBody3D"]
+script = ExtResource("11")
+
+[node name="TableCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_Top")
+
+[node name="RiserCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.55)
+shape = SubResource("Shape_Riser")
+
+[node name="TableTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("Mesh_Top")
+material_override = SubResource("Mat_Wood")
+
+[node name="TableTrim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, 0)
+mesh = SubResource("Mesh_Trim")
+material_override = SubResource("Mat_Metal")
+
+[node name="Riser" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.55)
+mesh = SubResource("Mesh_Riser")
+material_override = SubResource("Mat_Riser")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0.375, 0.92)
+mesh = SubResource("Mesh_Leg")
+material_override = SubResource("Mat_Metal")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 0.375, 0.92)
+mesh = SubResource("Mesh_Leg")
+material_override = SubResource("Mat_Metal")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0.375, -0.92)
+mesh = SubResource("Mesh_Leg")
+material_override = SubResource("Mat_Metal")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 0.375, -0.92)
+mesh = SubResource("Mesh_Leg")
+material_override = SubResource("Mat_Metal")
+
+[node name="Capsules" type="Node3D" parent="."]
+
+[node name="Fuoco" parent="Capsules" instance=ExtResource("1")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, -2.2, 1.234, 0.55)
+
+[node name="Acqua" parent="Capsules" instance=ExtResource("2")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, -1.1, 1.234, 0.55)
+
+[node name="Vento" parent="Capsules" instance=ExtResource("3")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, 0, 1.234, 0.55)
+
+[node name="Terra" parent="Capsules" instance=ExtResource("4")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, 1.1, 1.234, 0.55)
+
+[node name="Erba" parent="Capsules" instance=ExtResource("5")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, 2.2, 1.234, 0.55)
+
+[node name="Fulmine" parent="Capsules" instance=ExtResource("6")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, -2.2, 2.134, -0.55)
+
+[node name="Ghiaccio" parent="Capsules" instance=ExtResource("7")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, -1.1, 2.134, -0.55)
+
+[node name="Energia" parent="Capsules" instance=ExtResource("8")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, 0, 2.134, -0.55)
+
+[node name="Psico" parent="Capsules" instance=ExtResource("9")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, 1.1, 2.134, -0.55)
+
+[node name="Veleno" parent="Capsules" instance=ExtResource("10")]
+transform = Transform3D(0, -0.28, 0, 0.28, 0, 0, 0, 0, 0.28, 2.2, 2.134, -0.55)
+
+[node name="Labels" type="Node3D" parent="."]
+
+[node name="LabelFuoco" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.95, 0.98)
+billboard = 1
+text = "Fuoco"
+font_size = 30
+outline_size = 8
+
+[node name="LabelAcqua" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.95, 0.98)
+billboard = 1
+text = "Acqua"
+font_size = 30
+outline_size = 8
+
+[node name="LabelVento" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.98)
+billboard = 1
+text = "Vento"
+font_size = 30
+outline_size = 8
+
+[node name="LabelTerra" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.95, 0.98)
+billboard = 1
+text = "Terra"
+font_size = 30
+outline_size = 8
+
+[node name="LabelErba" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.95, 0.98)
+billboard = 1
+text = "Erba"
+font_size = 30
+outline_size = 8
+
+[node name="LabelFulmine" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.85, -0.02)
+billboard = 1
+text = "Fulmine"
+font_size = 30
+outline_size = 8
+
+[node name="LabelGhiaccio" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.85, -0.02)
+billboard = 1
+text = "Ghiaccio"
+font_size = 30
+outline_size = 8
+
+[node name="LabelEnergia" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -0.02)
+billboard = 1
+text = "Energia"
+font_size = 30
+outline_size = 8
+
+[node name="LabelPsico" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.85, -0.02)
+billboard = 1
+text = "Psico"
+font_size = 30
+outline_size = 8
+
+[node name="LabelVeleno" type="Label3D" parent="Labels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.85, -0.02)
+billboard = 1
+text = "Veleno"
+font_size = 30
+outline_size = 8
+
+[node name="ShowcaseLights" type="Node3D" parent="."]
+
+[node name="KeyLightLeft" type="OmniLight3D" parent="ShowcaseLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 2.75, 2.2)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.65
+omni_range = 7.5
+omni_attenuation = 1.4
+
+[node name="FillLightRight" type="OmniLight3D" parent="ShowcaseLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.55, 2.1)
+light_color = Color(0.84, 0.92, 1, 1)
+light_energy = 1.15
+omni_range = 7.5
+omni_attenuation = 1.5
+
+[node name="RimLightBack" type="OmniLight3D" parent="ShowcaseLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.95, -2.1)
+light_color = Color(0.92, 0.96, 1, 1)
+light_energy = 1.35
+omni_range = 7.2
+omni_attenuation = 1.4

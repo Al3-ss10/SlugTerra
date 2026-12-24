@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SlugData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/slug_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/slugs/joules/Joules.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"joules"
+slug_name = "Joules"
+origin = "Principale"
+rarity = "Non comune"
+element = "Fulmine"
+base_ability = "Scarica elettrica ad alta tensione capace di stordire i nemici e alimentare macchinari."
+ghoul_ability = "Amperling: scarica corrotta instabile ad ampio raggio."
+habitat = "Caverne Est, zone con cristalli conduttivi e tempeste elettriche"
+wild_behavior = "Curioso e vivace, si avvicina alle fonti di energia"
+accent_color = Color(0.15, 0.62, 1, 1)
+model_scene = ExtResource("2")
