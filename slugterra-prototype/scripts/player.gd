@@ -1,15 +1,13 @@
 extends CharacterBody3D
 
-## Protagonista - Fase 1 (scaffold): movimento base, camera in terza persona,
-## salto, e ora un modellino low-poly (non piu' la capsula nuda) con un ciclo
-## di camminata procedurale (niente AnimationPlayer: solo trigonometria,
-## cosi' e' facile da leggere/modificare senza un editor di animazioni).
+## Protagonista - Fase 1: movimento base, camera in terza persona, salto e
+## integrazione del modello 3D importato da Blender (ProtagonistCharacter.glb).
 ##
-## NB sul design: il modellino e' uno stile originale "giovane avventuriero
-## delle caverne" (berretto, occhialini, gilet) ispirato all'archetipo dello
-## slinger protagonista, non una replica del design di un personaggio
-## esistente con copyright: colori e forme sono pensati per essere
-## rimpiazzati facilmente da un modello definitivo in seguito.
+## Il modello e' mantenuto separato dalla logica dentro il nodo CharacterModel,
+## cosi' in futuro sara' facile sostituirlo con una versione riggata/animata
+## (o pilotare un AnimationPlayer/AnimationTree) senza toccare fisica e input.
+## Al momento il file Blender non contiene armatura/animazioni, quindi il
+## movimento applica un lieve bob/tilt procedurale sul corpo intero.
 ##
 ## Controlli (hard-coded in questo scaffold, nessun Input Map richiesto):
 ##   W A S D   movimento
@@ -36,16 +34,16 @@ extends CharacterBody3D
 @export var pitch_max_deg: float = 70.0
 
 @export_group("Animazione (procedurale)")
-@export var walk_cycle_speed: float = 6.0
-@export var walk_swing_amplitude_deg: float = 35.0
-@export var idle_sway_amplitude_deg: float = 3.0
-@export var idle_sway_speed: float = 1.5
+@export var walk_bob_speed: float = 6.0
+@export var walk_bob_height: float = 0.05
+@export var walk_sway_deg: float = 2.5
+@export var move_lean_deg: float = 5.0
+@export var idle_breathe_amplitude: float = 0.012
+@export var idle_breathe_speed: float = 1.8
+@export var animation_smoothing: float = 10.0
 
 @onready var camera_pivot: Node3D = $CameraPivot
-@onready var left_leg_pivot: Node3D = $CharacterModel/LeftLegPivot
-@onready var right_leg_pivot: Node3D = $CharacterModel/RightLegPivot
-@onready var left_arm_pivot: Node3D = $CharacterModel/LeftArmPivot
-@onready var right_arm_pivot: Node3D = $CharacterModel/RightArmPivot
+@onready var character_model: Node3D = $CharacterModel
 
 var current_stamina: float
 var walk_cycle_time: float = 0.0
@@ -134,21 +132,32 @@ func _handle_movement(delta: float) -> void:
 
 func _update_character_animation(delta: float) -> void:
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	var local_velocity := transform.basis.inverse() * velocity
 	var is_walking := is_on_floor() and horizontal_speed > 0.2
+	var blend := clampf(animation_smoothing * delta, 0.0, 1.0)
+
+	var target_y := 0.0
+	var target_pitch := 0.0
+	var target_roll := 0.0
 
 	if is_walking:
-		# Il ciclo accelera con la velocita' reale, cosi' lo sprint "allunga il passo".
-		walk_cycle_time += delta * walk_cycle_speed * (horizontal_speed / walk_speed)
-		var swing := sin(walk_cycle_time) * deg_to_rad(walk_swing_amplitude_deg)
-		left_leg_pivot.rotation.x = swing
-		right_leg_pivot.rotation.x = -swing
-		left_arm_pivot.rotation.x = -swing
-		right_arm_pivot.rotation.x = swing
+		var speed_ratio := horizontal_speed / walk_speed
+		walk_cycle_time += delta * walk_bob_speed * speed_ratio
+		target_y = absf(sin(walk_cycle_time)) * walk_bob_height * minf(speed_ratio, 1.4)
+		target_pitch = clampf(local_velocity.z / run_speed, -1.0, 1.0) * deg_to_rad(move_lean_deg)
+		target_roll = (
+			-clampf(local_velocity.x / run_speed, -1.0, 1.0) * deg_to_rad(move_lean_deg)
+			+ sin(walk_cycle_time) * deg_to_rad(walk_sway_deg)
+		)
+	elif is_on_floor():
+		walk_cycle_time = 0.0
+		var idle_time := Time.get_ticks_msec() / 1000.0
+		target_y = sin(idle_time * idle_breathe_speed) * idle_breathe_amplitude
 	else:
 		walk_cycle_time = 0.0
-		left_leg_pivot.rotation.x = 0.0
-		right_leg_pivot.rotation.x = 0.0
-		var idle_time := Time.get_ticks_msec() / 1000.0
-		var sway := sin(idle_time * idle_sway_speed) * deg_to_rad(idle_sway_amplitude_deg)
-		left_arm_pivot.rotation.x = sway
-		right_arm_pivot.rotation.x = -sway
+		target_pitch = clampf(local_velocity.z / run_speed, -1.0, 1.0) * deg_to_rad(move_lean_deg)
+		target_roll = -clampf(local_velocity.x / run_speed, -1.0, 1.0) * deg_to_rad(move_lean_deg)
+
+	character_model.position.y = lerpf(character_model.position.y, target_y, blend)
+	character_model.rotation.x = lerpf(character_model.rotation.x, target_pitch, blend)
+	character_model.rotation.z = lerpf(character_model.rotation.z, target_roll, blend)

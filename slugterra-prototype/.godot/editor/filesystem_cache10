@@ -1,9 +1,13 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1798107207
+::res://::1798120053
 README.md::TextFile::-1::1796931292::0::1::::<><><>0<>0<><>::
+::res://assets/::1798119914
+::res://assets/characters/::1798119914
+::res://assets/characters/protagonist/::1798120016
+ProtagonistCharacter.glb::PackedScene::7466213130667718595::1798119916::1798120016::1::::<><><>0<>0<>2eb7ce809c7f66c19abcc401af6708cd<>res://.godot/imported/ProtagonistCharacter.glb-6a1203852518239fe2554c8c2c333fc1.scn::
 ::res://scenes/::1796931292
-main.tscn::PackedScene::-1::1796931292::0::1::::<><><>0<>0<><>::res://scenes/player.tscn<>res://scripts/main.gd
-player.tscn::PackedScene::-1::1796931292::0::1::::<><><>0<>0<><>::res://scripts/player.gd
+main.tscn::PackedScene::-1::1798119946::0::1::::<><><>0<>0<><>::res://scenes/player.tscn<>res://scripts/main.gd
+player.tscn::PackedScene::-1::1798119946::0::1::::<><><>0<>0<><>::res://scripts/player.gd<>res://assets/characters/protagonist/ProtagonistCharacter.glb
 ::res://scripts/::1796931344
 main.gd::GDScript::7638872507830268676::1796931292::0::1::::<>Node3D<><>0<>0<><>::
-player.gd::GDScript::2758761946928096630::1796931292::0::1::::<>CharacterBody3D<><>0<>0<><>::
+player.gd::GDScript::2758761946928096630::1798119946::0::1::::<>CharacterBody3D<><>0<>0<><>::
